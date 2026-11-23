@@ -1,20 +1,22 @@
-# Project 5: Deep Learning Capstone Project. Decoding a Sequence of Digits in Real World Photos.
+# Decoding Digit Sequences in Real-World Photos (TensorFlow, SVHN)
 
-This project is a [TensorFlow](https://www.tensorflow.org/) implementation of a 
-[Convolution Neural Network](https://en.wikipedia.org/wiki/Convolutional_neural_network)
-to decode a sequence of digits in the realworld using trained on 
-the [SVHN dataset](http://ufldl.stanford.edu/housenumbers/). This project is partial 
-fulfillment of the Udacity Machine Learning nanodegree program. 
+A [TensorFlow](https://www.tensorflow.org/) implementation of a
+[convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network)
+that reads multi-digit sequences, such as house numbers, from real-world photos. It is trained on the
+[SVHN dataset](http://ufldl.stanford.edu/housenumbers/).
+
+> Built in 2016 as the capstone project for the Udacity Machine Learning Nanodegree.
+> The code targets Python 2.7 and early TensorFlow 1.x APIs and is kept here as-is for reference.
+> The full write-up is in [`capstone report final.pdf`](capstone%20report%20final.pdf).
 
 ## Installation
 ```
-git clone https://github.com/bdiesel/machine-learning.git
-cd ./machine-learning/projects/capstone
+git clone https://github.com/bdiesel/tensorflow-svhn.git
+cd tensorflow-svhn
 ```
 
-
-## Libraries and Dependicies 
-The following Python 2.7 libraries are required:
+## Libraries and dependencies
+The project needs these Python 2.7 libraries:
 * h5py
 * matplotlib
 * numpy
@@ -24,53 +26,47 @@ The following Python 2.7 libraries are required:
 * six
 * sklearn
 
-
-
-##Step 1: Download and preprocess the SVHN data
-Download and preprocess the SVHN data using the svhn_data.py utility.
+## Step 1: Download and preprocess the SVHN data
+Download and preprocess the SVHN data with the `svhn_data.py` utility:
 
 `python svhn_data.py`
 
-This should generate a data folder data\svhn with two sub-directories cropped and full
+This creates a `data/svhn` folder with two subdirectories, `cropped` and `full`.
 
-The cropped cropped directory should contain 2 newly downloaded .mat files amd 6 numpy file for each dataset which wil be used for training.
+The `cropped` directory contains 2 downloaded .mat files and 6 NumPy files for each dataset, which are used for training.
 
-The full directory should contain two sub directories test and full which contain png images of various sizes. The full directory should also contain 6 numpy files and and 3 tar.gz files, the tar.gz files may be removed to free up disk space.
+The `full` directory contains two subdirectories, `test` and `full`, with PNG images of various sizes. It also contains 6 NumPy files and 3 tar.gz files. You can delete the tar.gz files to free up disk space.
 
-
-##Step 2: Train your own models
-First train the classifer. The weights generated here will be resused in the training of the multi-digit reader.  Note this step may take some time depending of your hardware. Pre-trained models can be downloaded from here for the single digit reader [Single Digit Weights](https://s3.amazonaws.com/tensorflow-weights/classifier.ckpt), and here for the [Multi-Digit Weights](https://s3.amazonaws.com/tensorflow-weights/regression.ckpt).
+## Step 2: Train your own models
+First train the classifier. The weights it produces are reused to train the multi-digit reader. This step can take a while, depending on your hardware. Pre-trained weights are available for the [single-digit reader](https://s3.amazonaws.com/tensorflow-weights/classifier.ckpt) and the [multi-digit reader](https://s3.amazonaws.com/tensorflow-weights/regression.ckpt).
 
 `python train_classifier.py`
 
-This should generate a tensorflow checkpoint file:
+This produces a TensorFlow checkpoint file:
 
 `classifier.ckpt`
 
-Next train the multi-digit reader
+Next, train the multi-digit reader:
 
 `python train_regressor.py`
 
-This should generate a tensorflow checkpoint file:
+This produces a TensorFlow checkpoint file:
 
 `regression.ckpt`
 
+## Step 3: Check model performance
+The training scripts write logs that you can open in TensorBoard to inspect the models' performance over time.
 
-##Step 3: Check model performance
-The training files generate logs which can be used with 
-[TensorBoard](https://www.tensorflow.org/versions/r0.10/how_tos/summaries_and_tensorboard/index.html) to inspect the models performance overtime. 
-
-To view the single digit performance after running train_classifier.py run:
+To view single-digit performance after running `train_classifier.py`:
 
 `tensorboard --logdir="/tmp/svhn_classifier_logs"`
 
-To view the multi digit performance after running train_regressor.py run:
+To view multi-digit performance after running `train_regressor.py`:
 
 `tensorboard --logdir="/tmp/svhn_regression_logs"`
 
 ## Usage
 
-The single digit reader for an image file 1.png `python single_digit_reader.py 1.png`
+Single-digit reader, for an image file `1.png`: `python single_digit_reader.py 1.png`
 
-The multi digit reader for an image file 123.png `python mulit_digit_reader.py 123.png`
-
+Multi-digit reader, for an image file `123.png`: `python multi_digit_reader.py 123.png`
